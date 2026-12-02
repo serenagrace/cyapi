@@ -11,10 +11,12 @@ endpoints; CyCV exposes SSIM data and its pane when CyAPI is active.
 Install Cynthia with Python 3.11 and add CyAPI to `plugins.toml`:
 
 ```toml
-[[plugins]]
-name = "cyapi"
-repository = "https://github.com/serenagrace/cyapi.git"
+plugins = ["serenagrace/cyapi"]
 ```
+
+Shorthand requires Cynthia 2.0.3 or later. Merge entries into your existing
+`plugins` array. Older hosts require explicitly named `[[plugins]]`
+entries with full GitHub URLs.
 
 Install plugins as the non-root owner of the virtual environment and restart
 Cynthia. The host binds localhost only when routes are registered; configure
