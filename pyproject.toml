@@ -4,15 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cyapi"
-version = "0.1.0"
+version = "1.0.0"
 description = "Extensible HTTP APIs for Cynthia"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 requires-python = ">=3.11,<3.12"
-dependencies = ["cynthia>=1.11.0,<2", "fastapi"]
+dependencies = ["cynthia>=1.11.0,<3", "fastapi"]
 
 [project.optional-dependencies]
 dev = ["pytest", "black", "isort", "pre-commit", "httpx"]
+client = ["pypresence", "requests"]
+
+[project.scripts]
+cyclient = "cyapi.cyclient:main"
 
 [tool.cynthia.plugin]
 api = 1

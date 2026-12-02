@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        plugins: [base, cv]
+        plugins: [base, cv, client]
     env:
       GH_TOKEN: ${{ github.token }}
       CYNTHIA_RELEASE_TAG: ${{ vars.CYNTHIA_RELEASE_TAG }}
@@ -32,7 +32,11 @@ jobs:
             python -m pip install "cycapture @ git+https://github.com/serenagrace/cycapture.git@master"
             python -m pip install "cycv[cpu] @ git+https://github.com/serenagrace/cycv.git@master"
           fi
-          python -m pip install -e ".[dev]"
+          if [ "$PLUGINS" = client ]; then
+            python -m pip install -e ".[dev,client]"
+          else
+            python -m pip install -e ".[dev]"
+          fi
           python -m pip check
       - name: Check formatting
         run: |
