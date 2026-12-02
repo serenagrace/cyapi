@@ -5,3 +5,9 @@ __pycache__/
 build/
 dist/
 .venv/
+env/
+client-env/
+venv/
+.env
+.env.*
+tags

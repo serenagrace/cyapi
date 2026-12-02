@@ -47,4 +47,11 @@ client-env/bin/python cyapi/cyclient.py
 The standalone script is not limited to Python 3.11. The server requires
 CyAPI, and automatic hunt status is supplied by CyCV when enabled.
 
+## Development
+
+Install the Python 3.11 development dependencies, then run
+`env/bin/pre-commit install --install-hooks` to enable formatting checks on
+commits and pushes. Activate `env` before running `bin/black.sh` to format the
+project.
+
 Licensed under GPL-3.0-or-later; see [LICENSE](LICENSE).
