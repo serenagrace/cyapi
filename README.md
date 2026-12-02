@@ -1,5 +1,8 @@
 # CyAPI
 
+[![Cynthia](https://img.shields.io/github/v/release/serenagrace/cynthia?label=Cynthia)](https://github.com/serenagrace/cynthia)
+[![Tests](https://github.com/serenagrace/cyapi/actions/workflows/tests.yml/badge.svg)](https://github.com/serenagrace/cyapi/actions/workflows/tests.yml)
+
 Status APIs for Cynthia's shared web host. Optional plugins register their own
 endpoints; CyCV exposes SSIM data and its pane when CyAPI is active. Install a
 Cynthia build with the shared plugin web host, then configure:
