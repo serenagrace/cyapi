@@ -1,10 +1,39 @@
+import asyncio
 from types import SimpleNamespace
 
+from cynthia.daemons.service import ServiceContext
 from cynthia.utils.drive import Drive
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from host_support import cynthia_host
 
 from cyapi.routes import create_router
+
+
+def test_routes_use_real_service_context_from_cynthia_host(tmp_path, cynthia_host):
+    async def run():
+        drive = tmp_path / "drive"
+        drive.mkdir()
+        (drive / "user_status.json").write_text('{"name": "offline"}')
+        async with cynthia_host({"bot": {"drive_path": str(drive)}}) as bot:
+            service = ServiceContext(
+                bot.config.dict(),
+                bot.env.dict(),
+                bot.args.dict(),
+                bot._context.drive_path,
+                {},
+                {},
+                SimpleNamespace(),
+                {},
+                "WebHost",
+                config_registry=bot.config.registry,
+            )
+            app = FastAPI()
+            app.include_router(create_router(service))
+            with TestClient(app) as client:
+                assert client.get("/api/user_status").json() == {"name": "offline"}
+
+    asyncio.run(run())
 
 
 def client_for(path):
