@@ -7,7 +7,9 @@ from cyapi import cyclient
 
 
 def test_service_urls_share_configured_host_and_protocol():
-    assert cyclient.API_URL == "https://serenegrace.io/api/user_status"
+    assert (
+        cyclient.API_URL == "https://serenegrace.io/api/user_status?consumer=cyclient"
+    )
     assert cyclient.FEED_URL == "https://serenegrace.io/video_feed"
 
 

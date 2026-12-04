@@ -9,7 +9,7 @@ import time
 CLIENT_ID = "1370896076856496210"
 CYNTHIA_HOSTNAME = "serenegrace.io"
 CYNTHIA_PROTOCOL = "https://"
-API_URL = f"{CYNTHIA_PROTOCOL}{CYNTHIA_HOSTNAME}/api/user_status"
+API_URL = f"{CYNTHIA_PROTOCOL}{CYNTHIA_HOSTNAME}/api/user_status?consumer=cyclient"
 FEED_URL = f"{CYNTHIA_PROTOCOL}{CYNTHIA_HOSTNAME}/video_feed"
 
 
